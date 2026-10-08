@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="description" content="LaunchTask: controle de tempo e de demandas para freelancers. Case de portfólio de Igor Tavares.">
+<title>LaunchTask · Case de portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#F6F5FB;color:#1B1830;font-family:'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#7B61FF;text-decoration:none}
+  a:hover{color:#5B44D6;text-decoration:underline}
+  img{display:block}
+</style>
+</helmet>
+
+<div style="min-height:100vh">
+
+  <header style="position:sticky;top:0;z-index:20;background:rgba(246,245,251,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #E4E0F0">
+    <div style="max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <a href="#topo" style="display:flex;align-items:center;gap:10px;color:#1B1830;text-decoration:none">
+        <div style="width:34px;height:34px;border-radius:10px;background:#7B61FF;color:#fff;display:flex;align-items:center;justify-content:center;font-family:'Gochi Hand',cursive;font-size:22px">L</div>
+        <div style="font-family:'Gochi Hand',cursive;font-size:26px;line-height:1">LaunchTask</div>
+      </a>
+      <nav style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;font-weight:600">
+        <a href="#produto" style="color:#5A5478">Produto</a>
+        <a href="#tecnologia" style="color:#5A5478">Tecnologia</a>
+        <a href="#decisoes" style="color:#5A5478">Decisões</a>
+        <a href="https://github.com/igortavaresalves/launchtask" style="padding:8px 14px;border-radius:10px;background:#1B1830;color:#fff;text-decoration:none">Ver no GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="topo" data-screen-label="01 Capa" style="max-width:1200px;margin:0 auto;padding:88px 24px 56px">
+    <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#7B61FF">Case de portfólio · Igor Tavares</div>
+    <h1 style="margin:18px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:clamp(56px,9vw,112px);line-height:.95">LaunchTask.</h1>
+    <p style="margin:22px 0 0;max-width:760px;font-size:clamp(20px,2.4vw,28px);line-height:1.45;font-weight:500;text-wrap:pretty">Controle de tempo e de demandas para freelancers que atendem várias agências e clientes ao mesmo tempo.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px;align-items:center">
+      <div style="display:flex;padding:4px;border-radius:12px;background:#fff;border:1px solid #E4E0F0;gap:4px">
+        <button onClick="{{ setLight }}" style="border:0;cursor:pointer;padding:8px 16px;border-radius:9px;font:600 14px 'Plus Jakarta Sans',sans-serif;background:{{ lightBg }};color:{{ lightFg }}">Tema claro</button>
+        <button onClick="{{ setDark }}" style="border:0;cursor:pointer;padding:8px 16px;border-radius:9px;font:600 14px 'Plus Jakarta Sans',sans-serif;background:{{ darkBg }};color:{{ darkFg }}">Tema escuro</button>
+      </div>
+      <div style="font-size:14px;color:#5A5478">As capturas abaixo trocam de tema.</div>
+    </div>
+    <div style="margin-top:44px">
+      <img src="{{ imgHoje }}" data-src="{{ imgHoje }}" onClick="{{ zoom }}" alt="Tela Hoje do LaunchTask" style="width:100%;height:auto;border-radius:18px;border:1px solid #E4E0F0;box-shadow:0 50px 90px -40px rgba(27,24,48,.45);cursor:zoom-in;background:#fff">
+    </div>
+  </section>
+
+  <section data-screen-label="02 Problema e solução" style="background:#fff;border-top:1px solid #E4E0F0;border-bottom:1px solid #E4E0F0">
+    <div style="max-width:1200px;margin:0 auto;padding:88px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px">
+      <div>
+        <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#E5484D">O problema</div>
+        <p style="margin:16px 0 0;font-size:20px;line-height:1.65;text-wrap:pretty">Quem trabalha como freelancer para agências vive com planilhas, timers soltos e mensagens de WhatsApp. No fim do mês ninguém sabe ao certo quantas horas foram para cada cliente, o que já foi pago e o que ainda está em aberto. Clientes de mensalidade fixa pioram o cenário: sem medir esforço, não dá para saber se o contrato ainda compensa.</p>
+      </div>
+      <div>
+        <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#1FB894">A solução</div>
+        <p style="margin:16px 0 0;font-size:20px;line-height:1.65;text-wrap:pretty">Um aplicativo de desktop que junta, num só lugar, as demandas, o timer, os clientes e o fechamento financeiro. Funciona offline, instala com um clique e guarda tudo na máquina da pessoa.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="produto" style="max-width:1200px;margin:0 auto;padding:40px 24px 0;display:flex;flex-direction:column">
+
+    <section data-screen-label="03 Hoje" style="padding:56px 0;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+      <div style="flex:1 1 300px;max-width:440px">
+        <div style="font-size:14px;font-weight:800;color:#7B61FF">01</div>
+        <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Hoje: o painel do dia</h2>
+        <p style="margin:18px 0 0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Horas registradas contra a meta diária, valor faturável do mês, horas internas, demandas atrasadas, prazos próximos e anotações rápidas. O timer fica sempre visível no topo.</p>
+      </div>
+      <img src="{{ imgHojeAlt }}" data-src="{{ imgHojeAlt }}" onClick="{{ zoom }}" alt="Tela Hoje, tema alternativo" loading="lazy" style="flex:2 1 560px;min-width:0;width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+    </section>
+
+    <section data-screen-label="04 Kanban" style="padding:56px 0;border-top:1px solid #E4E0F0;display:flex;flex-direction:column;gap:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:end">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#7B61FF">02</div>
+          <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Kanban</h2>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Fluxo To Do, In Progress, Review, Done e Approved, com arrastar e soltar. Cada cartão mostra cliente, tags, horas gastas contra a estimativa e o prazo. O menu avisa quantas demandas aguardam revisão.</p>
+      </div>
+      <img src="{{ imgKanban }}" data-src="{{ imgKanban }}" onClick="{{ zoom }}" alt="Kanban" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+    </section>
+
+    <section data-screen-label="05 Demanda" style="padding:56px 0;border-top:1px solid #E4E0F0;display:flex;flex-direction:column;gap:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:end">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#7B61FF">03</div>
+          <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">A demanda por dentro</h2>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Timer com sessão em andamento, lançamento manual de horas, estimativa, valor calculado, prioridade, cobrança (cobrável ou interna), taxa própria, tags e anexos.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+        <img src="screenshots/03-demanda-detalhe.png" data-src="screenshots/03-demanda-detalhe.png" onClick="{{ zoom }}" alt="Detalhe da demanda" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+        <img src="screenshots/04-nova-demanda.png" data-src="screenshots/04-nova-demanda.png" onClick="{{ zoom }}" alt="Nova demanda" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+      </div>
+    </section>
+
+    <section data-screen-label="06 Visões" style="padding:56px 0;border-top:1px solid #E4E0F0;display:flex;flex-direction:column;gap:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:end">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#7B61FF">04</div>
+          <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Lista, calendário e timeline</h2>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Três formas de enxergar a mesma carga de trabalho: a lista com filtros por cliente, status, tipo, tag e período; o calendário de prazos; e a timeline das próximas seis semanas.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+          <img src="screenshots/05-lista.png" data-src="screenshots/05-lista.png" onClick="{{ zoom }}" alt="Lista" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E4E0F0;box-shadow:0 24px 48px -30px rgba(27,24,48,.4);cursor:zoom-in">
+          <figcaption style="font-size:14px;font-weight:600;color:#5A5478">Lista</figcaption>
+        </figure>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+          <img src="screenshots/06-calendario.png" data-src="screenshots/06-calendario.png" onClick="{{ zoom }}" alt="Calendário" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E4E0F0;box-shadow:0 24px 48px -30px rgba(27,24,48,.4);cursor:zoom-in">
+          <figcaption style="font-size:14px;font-weight:600;color:#5A5478">Calendário</figcaption>
+        </figure>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+          <img src="screenshots/07-timeline.png" data-src="screenshots/07-timeline.png" onClick="{{ zoom }}" alt="Timeline" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E4E0F0;box-shadow:0 24px 48px -30px rgba(27,24,48,.4);cursor:zoom-in">
+          <figcaption style="font-size:14px;font-weight:600;color:#5A5478">Timeline</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section data-screen-label="07 Projetos" style="padding:56px 0;border-top:1px solid #E4E0F0;display:flex;flex-direction:column;gap:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:end">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#7B61FF">05</div>
+          <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Projetos (atividades-mãe)</h2>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Agrupam várias demandas de um cliente e somam horas e valor automaticamente. Nenhuma hora é contada duas vezes: tudo vem das sessões de tempo.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+        <img src="{{ imgProjetos }}" data-src="{{ imgProjetos }}" onClick="{{ zoom }}" alt="Projetos" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+        <img src="screenshots/09-projeto-aberto.png" data-src="screenshots/09-projeto-aberto.png" onClick="{{ zoom }}" alt="Projeto aberto" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+      </div>
+    </section>
+
+    <section data-screen-label="08 Clientes" style="padding:56px 0;border-top:1px solid #E4E0F0;display:flex;flex-direction:column;gap:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:end">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#7B61FF">06</div>
+          <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Clientes e modelos de cobrança</h2>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Cobrança por hora ou mensalidade fixa. No cliente de mensalidade, o app compara o esforço real com o valor combinado e mostra a margem e a taxa efetiva por hora. Trabalho fora do pacote é cobrado à parte.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px">
+        <img src="screenshots/10-clientes.png" data-src="screenshots/10-clientes.png" onClick="{{ zoom }}" alt="Clientes" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+        <img src="screenshots/11-novo-cliente.png" data-src="screenshots/11-novo-cliente.png" onClick="{{ zoom }}" alt="Novo cliente" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+      </div>
+    </section>
+
+    <section data-screen-label="09 Relatórios" style="padding:56px 0;border-top:1px solid #E4E0F0;display:flex;flex-direction:column;gap:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:end">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#7B61FF">07</div>
+          <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Relatórios e fatura</h2>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Fechamento mensal por cliente com saldo em aberto de meses anteriores, relatório semanal com horas por dia e por tipo de atividade, exportação em CSV e PDF. A fatura sai com os dados e a foto do profissional.</p>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">
+        <div style="flex:2 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+          <img src="{{ imgRelatorio }}" data-src="{{ imgRelatorio }}" onClick="{{ zoom }}" alt="Relatório mensal" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+          <img src="screenshots/13-relatorio-semanal.png" data-src="screenshots/13-relatorio-semanal.png" onClick="{{ zoom }}" alt="Relatório semanal" loading="lazy" style="width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+        </div>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px;min-width:0;flex:1 1 280px">
+          <img src="screenshots/fatura-agencia-pulsar-setembro.png" data-src="screenshots/fatura-agencia-pulsar-setembro.png" onClick="{{ zoom }}" alt="Fatura em PDF" loading="lazy" style="width:100%;height:auto;border-radius:6px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in;background:#fff">
+          <figcaption style="font-size:14px;font-weight:600;color:#5A5478">Fatura gerada em PDF</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section data-screen-label="10 Modo foco" style="padding:56px 0;border-top:1px solid #E4E0F0;display:flex;flex-wrap:wrap;gap:40px;align-items:center">
+      <div style="flex:1 1 300px;max-width:440px">
+        <div style="font-size:14px;font-weight:800;color:#7B61FF">08</div>
+        <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Modo foco</h2>
+        <p style="margin:18px 0 0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Pomodoro ligado ao timer da demanda, com notificação nativa no fim de cada ciclo.</p>
+      </div>
+      <img src="screenshots/14-modo-foco.png" data-src="screenshots/14-modo-foco.png" onClick="{{ zoom }}" alt="Modo foco" loading="lazy" style="flex:2 1 560px;min-width:0;width:100%;height:auto;border-radius:14px;border:1px solid #E4E0F0;box-shadow:0 30px 60px -34px rgba(27,24,48,.4);cursor:zoom-in">
+    </section>
+
+    <section data-screen-label="11 Configurações" style="padding:56px 0 88px;border-top:1px solid #E4E0F0;display:flex;flex-direction:column;gap:32px">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:end">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#7B61FF">09</div>
+          <h2 style="margin:8px 0 0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:52px;line-height:1">Configurações</h2>
+        </div>
+        <p style="margin:0;font-size:18px;line-height:1.65;color:#3E3958;text-wrap:pretty">Perfil (pessoa física ou jurídica, usado nas faturas), tema claro, escuro ou do sistema, notificações, backup automático com restauração, exportação completa dos dados e PIN opcional.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px">
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+          <img src="screenshots/15-perfil.png" data-src="screenshots/15-perfil.png" onClick="{{ zoom }}" alt="Perfil" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E4E0F0;box-shadow:0 24px 48px -30px rgba(27,24,48,.4);cursor:zoom-in">
+          <figcaption style="font-size:14px;font-weight:600;color:#5A5478">Perfil</figcaption>
+        </figure>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+          <img src="screenshots/16-aparencia.png" data-src="screenshots/16-aparencia.png" onClick="{{ zoom }}" alt="Aparência" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E4E0F0;box-shadow:0 24px 48px -30px rgba(27,24,48,.4);cursor:zoom-in">
+          <figcaption style="font-size:14px;font-weight:600;color:#5A5478">Aparência</figcaption>
+        </figure>
+        <figure style="margin:0;display:flex;flex-direction:column;gap:10px">
+          <img src="screenshots/17-backup.png" data-src="screenshots/17-backup.png" onClick="{{ zoom }}" alt="Backup" loading="lazy" style="width:100%;height:auto;border-radius:12px;border:1px solid #E4E0F0;box-shadow:0 24px 48px -30px rgba(27,24,48,.4);cursor:zoom-in">
+          <figcaption style="font-size:14px;font-weight:600;color:#5A5478">Backup</figcaption>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <section id="tecnologia" data-screen-label="12 Tecnologia" style="background:#1B1830;color:#fff">
+    <div style="max-width:1200px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:48px">
+      <h2 style="margin:0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:56px;line-height:1">Por baixo do capô</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:#2E2A48;border:1px solid #2E2A48;border-radius:18px;overflow:hidden">
+        <div style="background:#1B1830;padding:28px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#A897FF">Desktop</div>
+          <div style="font-size:17px;line-height:1.6;color:#E4E0F0">Tauri 2 (Rust) com React 18, TypeScript, Tailwind e Zustand</div>
+        </div>
+        <div style="background:#1B1830;padding:28px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#A897FF">Backend</div>
+          <div style="font-size:17px;line-height:1.6;color:#E4E0F0">FastAPI em arquitetura BFF, empacotado com PyInstaller e iniciado pelo próprio app como sidecar</div>
+        </div>
+        <div style="background:#1B1830;padding:28px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#A897FF">Dados</div>
+          <div style="font-size:17px;line-height:1.6;color:#E4E0F0">SQLite embarcado com migrations Alembic, backup antes de cada migração</div>
+        </div>
+        <div style="background:#1B1830;padding:28px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#A897FF">Entrega</div>
+          <div style="font-size:17px;line-height:1.6;color:#E4E0F0">Instalador único (NSIS/MSI), sem Docker, sem servidor, 100% offline</div>
+        </div>
+        <div style="background:#1B1830;padding:28px;display:flex;flex-direction:column;gap:10px">
+          <div style="font-size:13px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#A897FF">Qualidade</div>
+          <div style="font-size:17px;line-height:1.6;color:#E4E0F0">Camada de domínio com testes em pytest, logs estruturados, rate limit, 50 pull requests entregues</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="decisoes" data-screen-label="13 Decisões" style="max-width:1200px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:40px">
+    <h2 style="margin:0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:56px;line-height:1">Decisões que valeram a pena</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px">
+      <div style="background:#fff;border:1px solid #E4E0F0;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Gochi Hand',cursive;font-size:40px;line-height:1;color:#7B61FF">1</div>
+        <div style="font-size:18px;line-height:1.6">Horas nunca são guardadas como número; são sempre a soma das sessões. Isso eliminou divergências entre telas e relatórios.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E4E0F0;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Gochi Hand',cursive;font-size:40px;line-height:1;color:#7B61FF">2</div>
+        <div style="font-size:18px;line-height:1.6">Trocar Postgres e Docker por SQLite embarcado transformou um sistema de servidor num app que qualquer pessoa instala.</div>
+      </div>
+      <div style="background:#fff;border:1px solid #E4E0F0;border-radius:18px;padding:28px;display:flex;flex-direction:column;gap:14px">
+        <div style="font-family:'Gochi Hand',cursive;font-size:40px;line-height:1;color:#7B61FF">3</div>
+        <div style="font-size:18px;line-height:1.6">Sem login: o app é de uma pessoa só, então a primeira tela pede apenas o nome.</div>
+      </div>
+    </div>
+  </section>
+
+  <section data-screen-label="14 Próximos passos" style="border-top:1px solid #E4E0F0;background:#fff">
+    <div style="max-width:1200px;margin:0 auto;padding:72px 24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 40px;align-items:center">
+      <h2 style="margin:0;font-family:'Gochi Hand',cursive;font-weight:400;font-size:48px;line-height:1">Próximos passos</h2>
+      <p style="margin:0;font-size:19px;line-height:1.6;color:#3E3958">Companion mobile, sincronização opcional na nuvem e integração com emissão de nota fiscal.</p>
+    </div>
+  </section>
+
+  <footer style="background:#7B61FF;color:#fff">
+    <div style="max-width:1200px;margin:0 auto;padding:40px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-family:'Gochi Hand',cursive;font-size:30px;line-height:1">LaunchTask</div>
+        <div style="font-size:14px;color:#EEE9FF">Projeto de Igor Tavares</div>
+      </div>
+      <a href="https://github.com/igortavaresalves/launchtask" style="padding:10px 18px;border-radius:10px;background:#fff;color:#1B1830;font-weight:700;font-size:14px;text-decoration:none">github.com/igortavaresalves/launchtask</a>
+    </div>
+  </footer>
+
+  <sc-if value="{{ hasZoom }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ closeZoom }}" style="position:fixed;inset:0;z-index:50;background:rgba(14,12,22,.86);display:flex;align-items:center;justify-content:center;padding:24px;cursor:zoom-out">
+      <img src="{{ zoomSrc }}" alt="Captura ampliada" style="max-width:100%;max-height:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 40px 80px rgba(0,0,0,.5)">
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;temaInicial&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Claro&quot;,&quot;Escuro&quot;],&quot;default&quot;:&quot;Claro&quot;,&quot;tsType&quot;:&quot;'Claro'|'Escuro'&quot;}}">
+class Component extends DCLogic {
+  state = { dark: null, zoomSrc: null };
+  componentDidMount() {
+    this._onKey = e => { if (e.key === 'Escape') this.setState({ zoomSrc: null }); };
+    window.addEventListener('keydown', this._onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this._onKey); }
+  renderVals() {
+    const dark = this.state.dark ?? (this.props.temaInicial === 'Escuro');
+    const s = n => 'screenshots/' + n + '.png';
+    return {
+      imgHoje: s(dark ? '20-hoje-escuro' : '01-hoje'),
+      imgHojeAlt: s(dark ? '01-hoje' : '20-hoje-escuro'),
+      imgKanban: s(dark ? '21-kanban-escuro' : '02-kanban'),
+      imgProjetos: s(dark ? '23-projetos-escuro' : '08-projetos'),
+      imgRelatorio: s(dark ? '22-relatorio-escuro' : '12-relatorio-mensal'),
+      lightBg: dark ? 'transparent' : '#7B61FF', lightFg: dark ? '#5A5478' : '#fff',
+      darkBg: dark ? '#1B1830' : 'transparent', darkFg: dark ? '#fff' : '#5A5478',
+      setLight: () => this.setState({ dark: false }),
+      setDark: () => this.setState({ dark: true }),
+      zoom: e => this.setState({ zoomSrc: e.currentTarget.dataset.src }),
+      closeZoom: () => this.setState({ zoomSrc: null }),
+      hasZoom: !!this.state.zoomSrc,
+      zoomSrc: this.state.zoomSrc
+    };
+  }
+}
+</script>
+</body>
+</html>
